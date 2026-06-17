@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Spectral", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  --color-blanc: #fbfbf9;
+  --color-emerald: #1f4d44;
+  --color-gold: #c2a35a;
+  --color-blush: #ecd9d2;
+  --color-dark: #1c2521;
+  --color-emerald-light: #2a6659;
+  --color-emerald-muted: #3d7a6f;
+  --color-gold-light: #d4b878;
+  --color-gold-pale: #f3ebdb;
+  --color-blush-deep: #dfc4ba;
+  --color-smoke: #f0eeea;
+  --color-line: #e2ddd7;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-blanc);
+  color: var(--color-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-blanc);
+  color: var(--color-dark);
+  overflow-x: hidden;
+}
+
+/* Pasek demo */
+#promo-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  background: #0d0d10;
+  color: #f3f3f1;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0 1rem;
+  text-align: center;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+}
+#promo-bar strong { font-weight: 700; }
+#promo-bar:hover { background: #16161a; }
+#nav { top: 2.25rem; }
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(.22,.9,.36,1), transform 0.7s cubic-bezier(.22,.9,.36,1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* Selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-blanc);
+}
+
+/* Gold separator line */
+.gold-line {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+  margin: 1rem 0;
+}
+.gold-line-center {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: 1rem auto;
+}
+
+/* Section spacing utility */
+.section-pad {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+/* Subtle noise texture overlay */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Treatment card hover */
+.treatment-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.treatment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(31, 77, 68, 0.12);
+}
+
+/* Doctor card */
+.doctor-card {
+  transition: transform 0.3s ease;
+}
+.doctor-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Form inputs */
+.form-input {
+  background: white;
+  border: 1px solid var(--color-line);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(194, 163, 90, 0.12);
+}
+.form-input::placeholder {
+  color: #a0a09a;
+}
+
+/* Button primary */
+.btn-primary {
+  background: var(--color-emerald);
+  color: var(--color-blanc);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.875rem 2rem;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--color-emerald-light);
+  transform: translateY(-1px);
+}
+
+/* Button outline */
+.btn-outline {
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.875rem 2rem;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover {
+  background: var(--color-gold);
+  color: var(--color-blanc);
+  transform: translateY(-1px);
+}
+
+/* Price table */
+.price-row {
+  border-bottom: 1px solid var(--color-line);
+  transition: background 0.2s;
+}
+.price-row:hover {
+  background: var(--color-smoke);
+}
