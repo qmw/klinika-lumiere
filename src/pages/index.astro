@@ -12,50 +12,50 @@ const navLinks = [
 
 const treatments = [
   {
-    icon: "✦",
+    num: "01",
     name: "Botoks",
     desc: "Precyzyjne wygładzenie zmarszczek mimicznych metodą iniekcji toksyny botulinowej. Naturalny efekt bez utraty wyrazu twarzy.",
-    detail: "Czoło, okolice oczu, szyja",
+    detail: "Czoło · okolice oczu · szyja",
     time: "30–45 min",
     photo: "photo-1570172619644-dfd03ed5d881",
   },
   {
-    icon: "◈",
+    num: "02",
     name: "Kwas hialuronowy",
     desc: "Modelowanie i nawilżenie twarzy za pomocą wypełniaczy HA. Pełne usta, kontur policzków, likwidacja głębokich bruzd.",
-    detail: "Usta, policzki, bruzdy nosowo-wargowe",
+    detail: "Usta · policzki · bruzdy nosowo-wargowe",
     time: "45–60 min",
     photo: "photo-1616394584738-fc6e612e71b9",
   },
   {
-    icon: "◇",
+    num: "03",
     name: "Mezoterapia",
     desc: "Kompleksowe odżywienie i regeneracja skóry poprzez iniekcje koktajli witaminowych, kwasu hialuronowego i peptydów.",
-    detail: "Twarz, szyja, dekolt, dłonie",
+    detail: "Twarz · szyja · dekolt · dłonie",
     time: "45–60 min",
     photo: "photo-1512290923902-8a9f81dc236c",
   },
   {
-    icon: "◉",
+    num: "04",
     name: "Laseroterapia",
-    desc: "Zaawansowane technologicznie zabiegi laserem frakcyjnym — redukcja blizn, przebarwień, poszerzonych porów i odmłodzenie skóry.",
-    detail: "CO₂, Nd:YAG, diodowy",
+    desc: "Zaawansowane zabiegi laserem frakcyjnym — redukcja blizn, przebarwień, poszerzonych porów i odmłodzenie skóry.",
+    detail: "CO₂ · Nd:YAG · diodowy",
     time: "60–90 min",
     photo: "photo-1576091160550-2173dba999ef",
   },
   {
-    icon: "◑",
+    num: "05",
     name: "Modelowanie sylwetki",
     desc: "Nieinwazyjne zabiegi redukcji tkanki tłuszczowej i ujędrniania ciała — kriolipoliza, ultradźwięki, elektrostymulacja.",
-    detail: "Brzuch, uda, ramiona, pośladki",
+    detail: "Brzuch · uda · ramiona · pośladki",
     time: "60–90 min",
     photo: "photo-1544161515-4ab6ce6db874",
   },
   {
-    icon: "◎",
+    num: "06",
     name: "Peelingi medyczne",
     desc: "Profesjonalne peelingi chemiczne TCA, kwasem migdałowym i pirogronowym. Wyrównanie kolorytu, wygładzenie i rozświetlenie.",
-    detail: "Twarz, szyja, plecy",
+    detail: "Twarz · szyja · plecy",
     time: "30–45 min",
     photo: "photo-1559599101-f09722fb4948",
   },
@@ -68,6 +68,7 @@ const doctors = [
     bio: "Absolwentka Warszawskiego Uniwersytetu Medycznego. Ponad 12 lat doświadczenia w dermatologii estetycznej. Specjalizuje się w zabiegach przeciwstarzeniowych i terapii laserowej.",
     photo: "photo-1559839734-2b71ea197ec2",
     spec: ["Laseroterapia", "Botoks", "Peelingi medyczne"],
+    idx: "I",
   },
   {
     name: "Dr Marcin Kowalczyk",
@@ -75,13 +76,15 @@ const doctors = [
     bio: "Certyfikowany specjalista z zakresu iniekcji i wypełniaczy. Autor licznych publikacji naukowych. Łączy precyzję medyczną z wyczuciem estetycznym.",
     photo: "photo-1612349317150-e413f6a5b16d",
     spec: ["Kwas hialuronowy", "Mezoterapia", "Modelowanie twarzy"],
+    idx: "II",
   },
   {
     name: "Mgr Joanna Kępska",
     title: "Kosmetolog kliniczny",
-    bio: "Dyplomowana kosmetolog z tytułem magistra Akademii Wychowania Fizycznego. Ekspert w zakresie pielęgnacji skóry problemowej i zabiegów anti-aging.",
+    bio: "Dyplomowana kosmetolog z tytułem magistra AWF. Ekspert w zakresie pielęgnacji skóry problemowej i zabiegów anti-aging.",
     photo: "photo-1594824476967-48c8b964273f",
     spec: ["Mezoterapia", "Modelowanie sylwetki", "Peelingi"],
+    idx: "III",
   },
 ];
 
@@ -103,7 +106,7 @@ const priceCategories = [
       { service: "Bruzdy nosowo-wargowe", price: "1 000 zł" },
       { service: "Policzki (konturowanie)", price: "1 400 zł" },
       { service: "Wypełnienie cieni pod oczami", price: "1 600 zł" },
-      { service: "Rysoterpia skóry (biorewitalizacja)", price: "800 zł" },
+      { service: "Biorewitalizacja skóry", price: "800 zł" },
     ],
   },
   {
@@ -131,28 +134,28 @@ const testimonials = [
     name: "Katarzyna M.",
     city: "Warszawa",
     stars: 5,
-    text: "Klinika na najwyższym poziomie. Pani doktor Wiśniewska jest niezwykle kompetentna i cierpliwa — wyjaśniła mi każdy etap zabiegu. Efekty botoksu wyglądają bardzo naturalnie. Zdecydowanie wrócę.",
+    text: "Klinika na najwyższym poziomie. Pani doktor Wiśniewska jest niezwykle kompetentna i cierpliwa. Efekty botoksu wyglądają bardzo naturalnie. Zdecydowanie wrócę.",
     zabieg: "Botoks",
   },
   {
     name: "Monika T.",
     city: "Pruszków",
     stars: 5,
-    text: "Pierwszy raz zdecydowałam się na kwas hialuronowy i nie żałuję. Ekipa jest profesjonalna, gabinet czysty i elegancki. Usta wyglądają dokładnie tak, jak chciałam — naturalnie i pięknie.",
+    text: "Pierwszy raz zdecydowałam się na kwas hialuronowy i nie żałuję. Ekipa jest profesjonalna, gabinet czysty i elegancki. Usta wyglądają dokładnie tak, jak chciałam.",
     zabieg: "Kwas hialuronowy",
   },
   {
     name: "Anna W.",
     city: "Piaseczno",
     stars: 5,
-    text: "Laseroterapia przyniosła mi ogromną poprawę. Po 3 zabiegach przebarwienia praktycznie zniknęły. Personel bardzo miły, nie czułam się zagubiona ani oceniana. Polecam z całego serca.",
+    text: "Laseroterapia przyniosła mi ogromną poprawę. Po 3 zabiegach przebarwienia praktycznie zniknęły. Personel bardzo miły, nie czułam się zagubiona ani oceniana.",
     zabieg: "Laseroterapia",
   },
   {
     name: "Joanna K.",
     city: "Warszawa",
     stars: 5,
-    text: "Mezoterapia to moje odkrycie roku. Skóra jest bardziej napięta, promienna, zdrowo wygląda. Dr Kowalczyk to prawdziwy profesjonalista. Klinika Lumière to stała pozycja w moim kalendarzu.",
+    text: "Mezoterapia to moje odkrycie roku. Skóra jest bardziej napięta i promienna. Dr Kowalczyk to prawdziwy profesjonalista. Klinika Lumière to stała pozycja w moim kalendarzu.",
     zabieg: "Mezoterapia",
   },
 ];
@@ -167,415 +170,500 @@ const trustBadges = [
 
 <Layout title="Klinika Lumière — Medycyna Estetyczna Warszawa" description="Prestiżowa klinika medycyny estetycznej i kosmetologii w Warszawie. Botoks, kwas hialuronowy, mezoterapia, laseroterapia. Umów bezpłatną konsultację.">
 
-  <!-- NAV -->
-  <header id="nav" class="fixed left-0 right-0 z-50 transition-all duration-300" style="font-family: var(--font-body);">
-    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16 md:h-20">
+  <!-- ═══════════════════════════════════════ -->
+  <!-- NAV — thin, editorial bar              -->
+  <!-- ═══════════════════════════════════════ -->
+  <header id="nav" class="fixed left-0 right-0 z-50 transition-all duration-500">
+    <div class="px-6 md:px-10 flex items-center justify-between h-14 md:h-16">
       <!-- Logo -->
-      <a href="#" class="flex flex-col leading-none">
-        <span class="text-xl md:text-2xl tracking-widest uppercase text-white" style="font-family: var(--font-display); font-weight: 500; letter-spacing: 0.18em;">Lumière</span>
-        <span class="text-[0.6rem] tracking-[0.22em] uppercase text-white/60 mt-0.5">Klinika Medycyny Estetycznej</span>
+      <a href="#" class="flex items-baseline gap-3">
+        <span class="nav-logo" style="font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; letter-spacing: 0.04em; color: var(--color-dark);">Lumière</span>
+        <span style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-gold);">Klinika / Warszawa</span>
       </a>
 
       <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-8">
         {navLinks.map(l => (
-          <a href={l.href} class="text-white/80 hover:text-white text-sm tracking-wider uppercase transition-colors duration-200" style="letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 500;">{l.label}</a>
+          <a href={l.href} class="nav-link" style="font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-dark); opacity: 0.6; transition: opacity 0.2s;"
+            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">{l.label}</a>
         ))}
       </nav>
 
-      <!-- CTA button -->
-      <a href="#kontakt" class="hidden md:inline-flex items-center gap-2 border border-[#c2a35a] text-[#c2a35a] px-5 py-2.5 text-xs tracking-widest uppercase hover:bg-[#c2a35a] hover:text-white transition-all duration-200" style="font-weight: 600;">
-        Umów konsultację
+      <!-- CTA -->
+      <a href="#kontakt" class="hidden md:inline-flex btn-editorial">
+        Konsultacja <span style="color: var(--color-gold);">→</span>
       </a>
 
       <!-- Burger -->
-      <button id="burger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
-        <span class="block w-6 h-0.5 bg-white"></span>
-        <span class="block w-6 h-0.5 bg-white"></span>
-        <span class="block w-4 h-0.5 bg-white"></span>
+      <button id="burger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu" style="color: var(--color-dark);">
+        <span class="block w-6 h-px bg-current"></span>
+        <span class="block w-6 h-px bg-current"></span>
+        <span class="block w-4 h-px bg-current"></span>
       </button>
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#1c2521] border-t border-white/10">
-      <nav class="flex flex-col px-6 py-6 gap-5">
+    <div id="mobile-menu" class="hidden md:hidden bg-[#faf8f4] border-t" style="border-color: var(--color-rule);">
+      <nav class="flex flex-col px-6 py-6 gap-6">
         {navLinks.map(l => (
-          <a href={l.href} class="text-white/80 hover:text-white text-sm tracking-widest uppercase transition-colors" style="font-weight: 500;">{l.label}</a>
+          <a href={l.href} style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-dark);">{l.label}</a>
         ))}
-        <a href="#kontakt" class="inline-flex items-center justify-center border border-[#c2a35a] text-[#c2a35a] px-5 py-3 text-xs tracking-widest uppercase hover:bg-[#c2a35a] hover:text-white transition-all mt-2" style="font-weight: 600;">
-          Umów konsultację
+        <a href="#kontakt" class="btn-editorial mt-2 self-start">
+          Umów konsultację →
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="relative min-h-screen flex items-center bg-[#1c2521] overflow-hidden">
-    <!-- Background image -->
-    <div class="absolute inset-0 z-0">
-      <img
-        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"
-        alt="Klinika Lumière — wnętrze"
-        class="w-full h-full object-cover object-center opacity-40"
-      />
-      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(28,37,33,0.85) 0%, rgba(31,77,68,0.6) 50%, rgba(28,37,33,0.75) 100%);"></div>
-      <!-- Gold shimmer bottom -->
-      <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(194,163,90,0.5), transparent);"></div>
+  <!-- ═══════════════════════════════════════ -->
+  <!-- HERO — editorial masthead layout       -->
+  <!-- ═══════════════════════════════════════ -->
+  <section style="background: var(--color-cream); padding-top: calc(2.25rem + 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; position: relative;">
+
+    <!-- Top rule + meta -->
+    <div class="px-6 md:px-10 pt-4 pb-6 flex items-center justify-between" style="border-top: 1px solid var(--color-rule);">
+      <span style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9a9286;">Nr 01 · Medycyna Estetyczna</span>
+      <span style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9a9286;">Warszawa · Mokotów</span>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 md:pt-40 md:pb-32">
-      <div class="max-w-3xl">
-        <!-- Overline -->
-        <div class="flex items-center gap-3 mb-8 reveal">
-          <span class="h-px w-10" style="background: var(--color-gold);"></span>
-          <span class="text-[#c2a35a] text-xs tracking-[0.25em] uppercase" style="font-family: var(--font-body); font-weight: 500;">Medycyna estetyczna · Warszawa</span>
+    <!-- Main editorial grid -->
+    <div class="px-6 md:px-10 flex-1 grid grid-cols-1 md:grid-cols-12 items-end gap-0 pb-0">
+
+      <!-- LEFT: huge headline -->
+      <div class="md:col-span-8 reveal">
+        <!-- Overline label -->
+        <div class="mb-4 flex items-center gap-3">
+          <span style="display:block; width:2rem; height:1px; background:var(--color-gold);"></span>
+          <span style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-gold);">Klinika Lumière</span>
         </div>
 
-        <!-- Headline -->
-        <h1 class="text-4xl md:text-6xl lg:text-7xl text-white mb-6 reveal reveal-delay-1" style="font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em;">
-          Piękno jest<br>
-          <em style="color: var(--color-gold); font-style: italic;">sztuką.</em><br>
-          Bezpieczeństwo — nauką.
+        <!-- Giant serif headline — the editorial masthead moment -->
+        <h1 class="hero-title reveal reveal-delay-1" style="
+          font-family: var(--font-display);
+          font-weight: 300;
+          font-size: clamp(3.8rem, 10vw, 11rem);
+          line-height: 0.92;
+          letter-spacing: -0.03em;
+          color: var(--color-dark);
+          margin-bottom: 0;
+        ">
+          Piękno<br>
+          <em style="font-style: italic; font-weight: 300; color: var(--color-emerald);">jest</em><br>
+          sztuką.
         </h1>
+      </div>
 
-        <!-- Sub -->
-        <p class="text-white/70 text-lg md:text-xl max-w-xl mb-10 reveal reveal-delay-2" style="font-weight: 300; line-height: 1.7;">
+      <!-- RIGHT: stacked info column, offset higher -->
+      <div class="md:col-span-4 md:self-center mt-8 md:mt-0 md:pl-8 reveal reveal-delay-2" style="padding-bottom: 2rem;">
+        <div class="h-rule mb-6"></div>
+        <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.95rem; line-height: 1.75; color: #5a5549; max-width: 28ch;">
           Klinika Lumière łączy precyzję medycyny z estetyką luksusu. Zabiegi wykonują wyłącznie certyfikowani lekarze i kosmetolodzy kliniczni.
         </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-wrap gap-4 mb-16 reveal reveal-delay-3">
-          <a href="#kontakt" class="btn-primary">Umów konsultację</a>
-          <a href="#zabiegi" class="btn-outline">Poznaj zabiegi</a>
-        </div>
-
-        <!-- Trust badges -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal reveal-delay-4">
-          {trustBadges.map(b => (
-            <div class="border-l border-[#c2a35a]/40 pl-4">
-              <div class="text-2xl md:text-3xl font-semibold text-white" style="font-family: var(--font-display);">{b.number}</div>
-              <div class="text-white/50 text-xs mt-1 tracking-wide">{b.label}</div>
-            </div>
-          ))}
+        <div class="h-rule my-6"></div>
+        <div class="flex flex-col gap-3">
+          <a href="#kontakt" class="btn-editorial">Umów konsultację →</a>
+          <a href="#zabiegi" class="btn-editorial">Poznaj zabiegi →</a>
         </div>
       </div>
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50">
-      <span class="text-white text-[0.6rem] tracking-[0.2em] uppercase">Przewiń</span>
-      <div class="w-px h-10 bg-white/40 relative overflow-hidden">
-        <div class="absolute top-0 w-full h-1/2 bg-white animate-bounce" style="animation-duration: 1.5s;"></div>
-      </div>
+    <!-- Bottom: trust stats strip above image -->
+    <div class="grid grid-cols-2 md:grid-cols-4" style="border-top: 1px solid var(--color-rule); margin-top: 3rem;">
+      {trustBadges.map((b, i) => (
+        <div class={`px-6 md:px-10 py-5 reveal reveal-delay-${i+1}`} style={`border-right: ${i < 3 ? '1px solid var(--color-rule)' : 'none'};`}>
+          <div style="font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.5vw, 2.4rem); color: var(--color-dark); line-height: 1;">{b.number}</div>
+          <div style="font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9286; margin-top: 0.4rem;">{b.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Full-bleed image strip below stats -->
+    <div class="relative overflow-hidden reveal" style="height: clamp(220px, 35vw, 460px); margin-top: 0;">
+      <img
+        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1800&q=85"
+        alt="Klinika Lumière — wnętrze"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;"
+      />
+      <!-- Thin gold line overlay at top -->
+      <div style="position:absolute; top:0; left:0; right:0; height:1px; background: var(--color-gold); opacity:0.4;"></div>
+      <!-- Issue number watermark -->
+      <div style="position:absolute; bottom:1.5rem; right:2rem; font-family:var(--font-mono); font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(250,248,244,0.5);">Wydanie 2025 / Warszawa</div>
     </div>
   </section>
 
-  <!-- O KLINICE -->
-  <section id="o-klinice" class="section-pad bg-[#fbfbf9]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <!-- Text -->
-        <div>
-          <div class="flex items-center gap-3 mb-6 reveal">
-            <span class="h-px w-8" style="background: var(--color-gold);"></span>
-            <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">O klinice</span>
-          </div>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl mb-6 reveal reveal-delay-1" style="font-family: var(--font-display); color: var(--color-dark); font-weight: 500; line-height: 1.15;">
-            Prestiż, precyzja<br>i <em style="color: var(--color-emerald); font-style: italic;">pełna dyskrecja</em>
+  <!-- ═══════════════════════════════════════ -->
+  <!-- O KLINICE — asymmetric 2-col           -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="o-klinice" style="background: var(--color-cream); padding: 6rem 0 5rem;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header with number -->
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="section-num">01 / O klinice</span>
+        <div style="flex:1; height:1px; background:var(--color-rule);"></div>
+      </div>
+
+      <!-- Asymmetric layout: narrow label col + wide text + image -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
+
+        <!-- Rotated label (desktop) -->
+        <div class="hidden md:flex md:col-span-1 items-start justify-center pt-2">
+          <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--color-gold); writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap;">Prestiż · Precyzja · Dyskrecja</span>
+        </div>
+
+        <!-- Text block — offset to the right -->
+        <div class="md:col-span-5 md:col-start-2 md:pr-8 reveal reveal-delay-1">
+          <h2 style="font-family:var(--font-display); font-weight:300; font-size: clamp(2.2rem, 5vw, 4rem); line-height:1.05; letter-spacing:-0.02em; color:var(--color-dark); margin-bottom:1.5rem;">
+            Prestiż,<br>precyzja<br><em style="font-style:italic; color:var(--color-emerald);">i pełna dyskrecja.</em>
           </h2>
-          <div class="space-y-4 text-base md:text-lg reveal reveal-delay-2" style="color: #4a5549; line-height: 1.75; font-weight: 300;">
-            <p>Klinika Lumière powstała w 2012 roku z myślą o pacjentach, którzy oczekują więcej niż standardowych zabiegów kosmetycznych — szukają medycyny na europejskim poziomie, prowadzonej przez lekarzy z prawdziwym powołaniem do piękna.</p>
-            <p>Nasz gabinet w sercu Mokotowa wyposażony jest w sprzęt najnowszej generacji. Każdy zabieg poprzedza indywidualna konsultacja lekarska — zawsze bezpłatna.</p>
+          <div class="h-rule-gold mb-6"></div>
+          <div style="font-family:var(--font-body); font-weight:300; font-size:0.95rem; line-height:1.85; color:#5a5549;">
+            <p style="margin-bottom:1rem;">Klinika Lumière powstała w 2012 roku z myślą o pacjentach, którzy oczekują więcej niż standardowych zabiegów kosmetycznych — szukają medycyny na europejskim poziomie, prowadzonej przez lekarzy z prawdziwym powołaniem do piękna.</p>
+            <p style="margin-bottom:1rem;">Nasz gabinet w sercu Mokotowa wyposażony jest w sprzęt najnowszej generacji. Każdy zabieg poprzedza indywidualna konsultacja lekarska — zawsze bezpłatna.</p>
             <p>Filozofia Lumière: minimalny inwazyjny ślad, maksymalny naturalny efekt.</p>
           </div>
 
-          <!-- Certifications -->
-          <div class="mt-8 flex flex-wrap gap-4 reveal reveal-delay-3">
-            {["Certyfikat ISO 9001", "Polskie Towarzystwo Medycyny Estetycznej", "Centrum Doskonałości Allergan", "Certyfikat Merz Partner"].map(c => (
-              <span class="border text-xs px-3 py-1.5 tracking-wide" style="border-color: var(--color-line); color: var(--color-dark); font-weight: 500;">{c}</span>
+          <!-- Certs row -->
+          <div class="flex flex-wrap gap-3 mt-8 reveal reveal-delay-2">
+            {["ISO 9001", "PTME", "Allergan Partner", "Merz Partner"].map(c => (
+              <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-gold); border:1px solid var(--color-rule); padding:0.3rem 0.7rem;">{c}</span>
             ))}
           </div>
         </div>
 
-        <!-- Image collage -->
-        <div class="relative reveal reveal-delay-2">
-          <div class="relative z-10">
+        <!-- Image block — overlaps into adjacent column -->
+        <div class="md:col-span-5 md:col-start-8 reveal reveal-delay-2" style="position:relative;">
+          <div class="img-frame" style="position:relative; z-index:1;">
             <img
-              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80"
               alt="Gabinet Kliniki Lumière"
-              class="w-full h-80 md:h-96 object-cover"
-              style="box-shadow: 0 20px 60px rgba(31,77,68,0.15);"
+              style="width:100%; aspect-ratio:4/5; object-fit:cover; display:block;"
             />
-            <!-- Gold accent frame -->
-            <div class="absolute -bottom-4 -right-4 w-full h-full border z-[-1]" style="border-color: var(--color-gold); opacity: 0.3;"></div>
           </div>
-          <!-- Small accent card -->
-          <div class="absolute -bottom-6 -left-6 bg-white px-6 py-5 z-20" style="box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
-            <div class="text-3xl font-semibold" style="font-family: var(--font-display); color: var(--color-emerald);">12+</div>
-            <div class="text-xs tracking-wider uppercase mt-1" style="color: var(--color-gold); font-weight: 500;">Lat doskonałości</div>
+          <!-- Floating stat, overlapping bottom -->
+          <div style="position:absolute; bottom:-2rem; left:-1.5rem; background:var(--color-emerald); color:var(--color-cream); padding:1.2rem 1.6rem; z-index:10;">
+            <div style="font-family:var(--font-display); font-weight:600; font-size:2rem; line-height:1; color:var(--color-gold);">12+</div>
+            <div style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; margin-top:0.3rem; opacity:0.7;">Lat doskonałości</div>
           </div>
         </div>
       </div>
 
-      <!-- Values row -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+      <!-- Values — 3 col stripped row -->
+      <div class="grid grid-cols-1 md:grid-cols-3 mt-24 reveal" style="border-top:1px solid var(--color-rule);">
         {[
           { icon: "◆", title: "Bezpieczeństwo", desc: "Wyłącznie certyfikowani lekarze i kosmetolodzy. Preparaty z certyfikatem CE i FDA." },
           { icon: "◈", title: "Naturalny efekt", desc: "Naszym celem jest subtelna poprawa, nie zmiana. Zawsze zachowujemy naturalny wyraz twarzy." },
           { icon: "◇", title: "Dyskrecja", desc: "Każdy pacjent ma zapewnioną pełną prywatność. Nie ujawniamy danych ani wizerunku bez zgody." },
-        ].map(v => (
-          <div class="reveal">
-            <div class="text-2xl mb-4" style="color: var(--color-gold);">{v.icon}</div>
-            <h3 class="text-lg font-semibold mb-2" style="color: var(--color-dark); font-family: var(--font-display);">{v.title}</h3>
-            <p class="text-sm leading-relaxed" style="color: #6a7569; font-weight: 300;">{v.desc}</p>
+        ].map((v, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style={`padding:2rem 2rem 2rem 0; ${i < 2 ? 'border-right: 1px solid var(--color-rule);' : ''} ${i > 0 ? 'padding-left:2rem;' : ''}`}>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--color-gold); margin-bottom:1rem;">{v.icon}</div>
+            <h3 style="font-family:var(--font-display); font-weight:600; font-size:1.15rem; color:var(--color-dark); margin-bottom:0.6rem;">{v.title}</h3>
+            <p style="font-family:var(--font-body); font-weight:300; font-size:0.88rem; line-height:1.7; color:#6a6358;">{v.desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ZABIEGI -->
-  <section id="zabiegi" class="section-pad relative overflow-hidden" style="background: var(--color-smoke);">
-    <!-- Decorative background -->
-    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(31,77,68,0.06) 0%, transparent 70%);"></div>
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ZABIEGI — staggered editorial layout   -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="zabiegi" style="background: var(--color-parchment); padding: 6rem 0;">
+    <div class="px-6 md:px-10">
 
-    <div class="relative max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="flex items-center justify-center gap-3 mb-6 reveal">
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-          <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">Zabiegi</span>
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-        </div>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl mb-4 reveal reveal-delay-1" style="font-family: var(--font-display); color: var(--color-dark); font-weight: 500;">
-          Nasze <em style="color: var(--color-emerald); font-style: italic;">specjalizacje</em>
-        </h2>
-        <p class="max-w-xl mx-auto text-base md:text-lg reveal reveal-delay-2" style="color: #6a7569; font-weight: 300; line-height: 1.7;">
-          Każdy zabieg dopasowujemy indywidualnie do potrzeb i anatomii pacjenta. Konsultacja lekarska jest zawsze pierwszym krokiem.
-        </p>
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span class="section-num">02 / Zabiegi</span>
+        <div style="flex:1; height:1px; background:var(--color-rule);"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {treatments.map((t, i) => (
-          <article class={`treatment-card bg-white reveal reveal-delay-${(i % 3) + 1}`}>
-            <!-- Image -->
-            <div class="relative h-52 overflow-hidden bg-[#e8e4de]">
-              <img
-                src={`https://images.unsplash.com/${t.photo}?auto=format&fit=crop&w=600&q=80`}
-                alt={t.name}
-                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-              />
-              <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 50%, rgba(28,37,33,0.4) 100%);"></div>
-              <span class="absolute top-4 right-4 text-white text-lg" style="text-shadow: 0 1px 4px rgba(0,0,0,0.4);">{t.icon}</span>
-            </div>
-            <!-- Content -->
-            <div class="p-6">
-              <h3 class="text-xl font-semibold mb-3" style="font-family: var(--font-display); color: var(--color-dark);">{t.name}</h3>
-              <p class="text-sm leading-relaxed mb-4" style="color: #6a7569; font-weight: 300;">{t.desc}</p>
-              <div class="border-t pt-4 flex items-center justify-between" style="border-color: var(--color-line);">
-                <span class="text-xs" style="color: var(--color-gold); font-weight: 500;">{t.detail}</span>
-                <span class="text-xs border px-2 py-0.5" style="border-color: var(--color-line); color: #8a9189;">{t.time}</span>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div class="text-center mt-12 reveal">
-        <a href="#kontakt" class="btn-primary">Umów konsultację bezpłatnie</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPECJALISCI -->
-  <section id="specjalisci" class="section-pad" style="background: var(--color-blanc);">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="flex items-center justify-center gap-3 mb-6 reveal">
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-          <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">Zespół</span>
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-        </div>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl mb-4 reveal reveal-delay-1" style="font-family: var(--font-display); color: var(--color-dark); font-weight: 500;">
-          Nasi <em style="color: var(--color-emerald); font-style: italic;">specjaliści</em>
-        </h2>
-        <p class="max-w-lg mx-auto text-base md:text-lg reveal reveal-delay-2" style="color: #6a7569; font-weight: 300;">
-          Nasz zespół to lekarze i kosmetolodzy kliniczni z pasją do medycyny estetycznej i najwyższymi kwalifikacjami.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {doctors.map((d, i) => (
-          <article class={`doctor-card reveal reveal-delay-${i + 1}`}>
-            <div class="relative mb-6 overflow-hidden" style="aspect-ratio: 4/5; background: var(--color-blush);">
-              <img
-                src={`https://images.unsplash.com/${d.photo}?auto=format&fit=crop&w=600&q=80`}
-                alt={d.name}
-                class="w-full h-full object-cover object-top"
-              />
-              <!-- Gold corner accent -->
-              <div class="absolute bottom-0 left-0 w-12 h-0.5" style="background: var(--color-gold);"></div>
-            </div>
-            <div>
-              <h3 class="text-lg font-semibold mb-1" style="font-family: var(--font-display); color: var(--color-dark);">{d.name}</h3>
-              <p class="text-xs uppercase tracking-wider mb-3" style="color: var(--color-gold); font-weight: 500;">{d.title}</p>
-              <p class="text-sm leading-relaxed mb-4" style="color: #6a7569; font-weight: 300;">{d.bio}</p>
-              <div class="flex flex-wrap gap-2">
-                {d.spec.map(s => (
-                  <span class="text-xs px-2 py-1" style="background: var(--color-smoke); color: var(--color-emerald); font-weight: 500;">{s}</span>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CENNIK -->
-  <section id="cennik" class="section-pad relative overflow-hidden" style="background: var(--color-dark);">
-    <!-- Decorative -->
-    <div class="absolute top-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(194,163,90,0.4), transparent);"></div>
-    <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(194,163,90,0.4), transparent);"></div>
-
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="flex items-center justify-center gap-3 mb-6 reveal">
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-          <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">Cennik</span>
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-        </div>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl mb-4 reveal reveal-delay-1" style="font-family: var(--font-display); color: white; font-weight: 500;">
-          Transparentne <em style="color: var(--color-gold); font-style: italic;">ceny</em>
-        </h2>
-        <p class="max-w-lg mx-auto text-base reveal reveal-delay-2" style="color: rgba(251,251,249,0.55); font-weight: 300;">
-          Ostateczna wycena zawsze po konsultacji lekarskiej. Pierwsza konsultacja bezpłatna.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {priceCategories.map((cat, i) => (
-          <div class={`reveal reveal-delay-${(i % 2) + 1}`}>
-            <h3 class="text-base font-semibold tracking-wider uppercase mb-4 pb-3 border-b" style="font-family: var(--font-body); color: var(--color-gold); border-color: rgba(194,163,90,0.25);">
-              {cat.name}
-            </h3>
-            <div class="space-y-0">
-              {cat.items.map(item => (
-                <div class="price-row flex items-center justify-between py-3.5 px-1">
-                  <span class="text-sm" style="color: rgba(251,251,249,0.75); font-weight: 300;">{item.service}</span>
-                  <span class="text-sm font-semibold ml-4 shrink-0" style="color: white; font-family: var(--font-display);">{item.price}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p class="text-center mt-10 reveal" style="color: rgba(251,251,249,0.35); font-size: 0.78rem; font-weight: 300;">
-        * Ceny orientacyjne, obowiązujące od 01.01.2025. Dokładna wycena po konsultacji z lekarzem.
+      <!-- Section large title — left-anchored -->
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-display); font-weight:300; font-size:clamp(2.5rem,6vw,5rem); line-height:1.0; letter-spacing:-0.025em; color:var(--color-dark); margin-bottom:0.5rem;">
+        Nasze<br><em style="font-style:italic; color:var(--color-emerald);">specjalizacje</em>
+      </h2>
+      <p class="reveal reveal-delay-2" style="font-family:var(--font-body); font-weight:300; font-size:0.95rem; color:#7a7268; max-width:45ch; margin-bottom:4rem; line-height:1.7;">
+        Każdy zabieg dopasowujemy indywidualnie do potrzeb i anatomii pacjenta. Konsultacja lekarska jest zawsze pierwszym krokiem.
       </p>
-    </div>
-  </section>
 
-  <!-- OPINIE -->
-  <section id="opinie" class="section-pad" style="background: var(--color-blush); background: linear-gradient(135deg, var(--color-blush) 0%, var(--color-blanc) 100%);">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="flex items-center justify-center gap-3 mb-6 reveal">
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-          <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">Opinie</span>
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-        </div>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl mb-4 reveal reveal-delay-1" style="font-family: var(--font-display); color: var(--color-dark); font-weight: 500;">
-          Co mówią nasze <em style="color: var(--color-emerald); font-style: italic;">pacjentki</em>
-        </h2>
-      </div>
+      <!-- Treatments: alternating wide/narrow layout -->
+      <div style="display:flex; flex-direction:column; gap:0;">
+        {treatments.map((t, i) => (
+          <div class={`reveal reveal-delay-${(i%3)+1}`} style={`display:grid; grid-template-columns: ${i%2===0 ? '1fr 2fr 1fr' : '1fr 1fr 2fr'}; border-top:1px solid var(--color-rule); padding:2rem 0; align-items:start; gap:2rem;`}>
+            <!-- Number -->
+            <div style="font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.16em; color:var(--color-gold); padding-top:0.2rem;">{t.num}</div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {testimonials.map((t, i) => (
-          <blockquote class={`bg-white p-8 reveal reveal-delay-${(i % 2) + 1}`} style="box-shadow: 0 4px 24px rgba(31,77,68,0.07);">
-            <!-- Stars -->
-            <div class="flex gap-1 mb-4">
-              {Array.from({length: t.stars}).map(() => (
-                <span style="color: var(--color-gold); font-size: 0.9rem;">★</span>
-              ))}
-            </div>
-            <!-- Quote mark -->
-            <div class="text-4xl leading-none mb-3" style="font-family: var(--font-display); color: var(--color-gold); opacity: 0.4;">"</div>
-            <p class="text-base leading-relaxed mb-6" style="color: #4a5549; font-weight: 300; font-style: italic; font-family: var(--font-display);">
-              {t.text}
-            </p>
-            <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--color-line);">
-              <div>
-                <div class="font-semibold text-sm" style="color: var(--color-dark);">{t.name}</div>
-                <div class="text-xs mt-0.5" style="color: #8a9189;">{t.city}</div>
+            <!-- Name + desc -->
+            <div style={i%2===0 ? 'order:2' : 'order:2; grid-column: 2'}>
+              <h3 style="font-family:var(--font-display); font-weight:400; font-size:clamp(1.5rem,3vw,2.2rem); color:var(--color-dark); margin-bottom:0.75rem; line-height:1.1;">{t.name}</h3>
+              <p style="font-family:var(--font-body); font-weight:300; font-size:0.9rem; line-height:1.75; color:#6a6358; max-width:52ch;">{t.desc}</p>
+              <div style="margin-top:1rem; display:flex; align-items:center; gap:1.5rem;">
+                <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-gold);">{t.detail}</span>
+                <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#a09888;">{t.time}</span>
               </div>
-              <span class="text-xs px-2.5 py-1" style="background: var(--color-smoke); color: var(--color-emerald); font-weight: 500;">{t.zabieg}</span>
             </div>
-          </blockquote>
+
+            <!-- Image -->
+            <div style={`position:relative; ${i%2===0 ? 'order:3' : 'order:1'}`}>
+              <img
+                src={`https://images.unsplash.com/${t.photo}?auto=format&fit=crop&w=500&q=80`}
+                alt={t.name}
+                style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block; filter:grayscale(15%);"
+              />
+              <div style="position:absolute; inset:0; border:1px solid var(--color-gold); opacity:0.18; pointer-events:none;"></div>
+            </div>
+          </div>
         ))}
       </div>
 
-      <!-- Google rating bar -->
-      <div class="text-center mt-12 reveal">
-        <div class="inline-flex flex-col items-center gap-2 bg-white px-10 py-6" style="box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
-          <div class="flex gap-1">
-            {Array.from({length: 5}).map(() => (
-              <span style="color: var(--color-gold); font-size: 1.2rem;">★</span>
+      <div class="reveal" style="margin-top:3rem; border-top:1px solid var(--color-rule); padding-top:2rem;">
+        <a href="#kontakt" class="btn-editorial">Umów konsultację bezpłatnie →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SPECJALIŚCI — diagonal dark band       -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="specjalisci" style="background:var(--color-dark); padding:6rem 0; position:relative; overflow:hidden;">
+    <!-- Gold top rule -->
+    <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--color-gold),transparent); opacity:0.35;"></div>
+
+    <div class="px-6 md:px-10">
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span style="font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-gold);">03 / Specjaliści</span>
+        <div style="flex:1; height:1px; background:rgba(250,248,244,0.12);"></div>
+      </div>
+
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-display); font-weight:300; font-size:clamp(2.5rem,6vw,5rem); line-height:1.0; letter-spacing:-0.025em; color:var(--color-cream); margin-bottom:0.5rem;">
+        Nasi<br><em style="font-style:italic; color:var(--color-gold);">eksperci</em>
+      </h2>
+      <p class="reveal reveal-delay-2" style="font-family:var(--font-body); font-weight:300; font-size:0.95rem; color:rgba(250,248,244,0.5); max-width:45ch; margin-bottom:4rem; line-height:1.7;">
+        Nasz zespół to lekarze i kosmetolodzy kliniczni z pasją do medycyny estetycznej i najwyższymi kwalifikacjami.
+      </p>
+
+      <!-- Doctors: three-column with number indices -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0" style="border-top:1px solid rgba(250,248,244,0.1);">
+        {doctors.map((d, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style={`padding:2.5rem 2rem 2.5rem 0; ${i < 2 ? 'border-right:1px solid rgba(250,248,244,0.1);' : ''} ${i > 0 ? 'padding-left:2rem;' : ''}`}>
+            <!-- Roman numeral -->
+            <div style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.18em; color:var(--color-gold); opacity:0.5; margin-bottom:1.5rem;">{d.idx}</div>
+
+            <!-- Photo in thin frame -->
+            <div style="position:relative; margin-bottom:1.5rem;">
+              <img
+                src={`https://images.unsplash.com/${d.photo}?auto=format&fit=crop&w=500&q=80`}
+                alt={d.name}
+                style="width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; display:block; filter:grayscale(25%);"
+              />
+              <div style="position:absolute; inset:0; border:1px solid var(--color-gold); opacity:0.2; pointer-events:none;"></div>
+              <!-- Gold bottom accent -->
+              <div style="position:absolute; bottom:0; left:0; width:2.5rem; height:2px; background:var(--color-gold);"></div>
+            </div>
+
+            <h3 style="font-family:var(--font-display); font-weight:600; font-size:1.05rem; color:var(--color-cream); margin-bottom:0.3rem;">{d.name}</h3>
+            <p style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-gold); margin-bottom:0.9rem;">{d.title}</p>
+            <p style="font-family:var(--font-body); font-weight:300; font-size:0.88rem; line-height:1.7; color:rgba(250,248,244,0.5); margin-bottom:1rem;">{d.bio}</p>
+
+            <!-- Spec tags -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              {d.spec.map(s => (
+                <span style="font-family:var(--font-mono); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(250,248,244,0.4); border:1px solid rgba(250,248,244,0.12); padding:0.2rem 0.5rem;">{s}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Gold bottom rule -->
+    <div style="position:absolute; bottom:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--color-gold),transparent); opacity:0.35;"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- CENNIK — clean editorial price list    -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="cennik" style="background:var(--color-cream); padding:6rem 0;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="section-num">04 / Cennik</span>
+        <div style="flex:1; height:1px; background:var(--color-rule);"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
+        <!-- Left: big heading -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family:var(--font-display); font-weight:300; font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.0; letter-spacing:-0.025em; color:var(--color-dark); position:sticky; top:6rem;">
+            Transpa&shy;rentne<br><em style="font-style:italic; color:var(--color-emerald);">ceny</em>
+          </h2>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.88rem; line-height:1.7; color:#7a7268; margin-top:1.5rem; max-width:28ch;">Ostateczna wycena zawsze po konsultacji lekarskiej. <em>Pierwsza konsultacja bezpłatna.</em></p>
+        </div>
+
+        <!-- Right: 2-col price tables -->
+        <div class="md:col-span-7 md:col-start-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+            {priceCategories.map((cat, i) => (
+              <div class={`reveal reveal-delay-${(i%2)+1}`} style={`padding:0 1.5rem 2.5rem 0; ${i < 2 ? 'padding-bottom:2.5rem;' : 'padding-top:2.5rem;'} ${i%2===1 ? 'padding-left:1.5rem; border-left:1px solid var(--color-rule);' : ''} ${i < 2 ? 'border-bottom:1px solid var(--color-rule);' : ''}`}>
+                <h3 style="font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--color-gold); margin-bottom:1rem;">{cat.name}</h3>
+                <div>
+                  {cat.items.map(item => (
+                    <div class="price-row">
+                      <span style="font-family:var(--font-body); font-weight:300; font-size:0.88rem; color:#5a5549;">{item.service}</span>
+                      <span style="font-family:var(--font-display); font-weight:600; font-size:0.95rem; color:var(--color-dark); white-space:nowrap;">{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-          <div class="text-2xl font-semibold" style="font-family: var(--font-display); color: var(--color-dark);">4.9 / 5.0</div>
-          <div class="text-xs tracking-wider uppercase" style="color: #8a9189;">Ocena na Google · 340+ recenzji</div>
+
+          <p class="reveal" style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.1em; color:#a09888; margin-top:1.5rem;">* Ceny orientacyjne od 01.01.2025. Dokładna wycena po konsultacji z lekarzem.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- KONSULTACJA + KONTAKT -->
-  <section id="kontakt" class="section-pad relative overflow-hidden" style="background: var(--color-blanc);">
-    <!-- Subtle background accent -->
-    <div class="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none" style="background: radial-gradient(ellipse at right, var(--color-emerald), transparent);"></div>
+  <!-- ═══════════════════════════════════════ -->
+  <!-- OPINIE — editorial quote layout        -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="opinie" style="background:var(--color-parchment); padding:6rem 0;">
+    <div class="px-6 md:px-10">
 
-    <div class="relative max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="flex items-center justify-center gap-3 mb-6 reveal">
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-          <span class="text-xs tracking-[0.22em] uppercase" style="color: var(--color-gold); font-weight: 500;">Kontakt</span>
-          <span class="h-px w-8" style="background: var(--color-gold);"></span>
-        </div>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl mb-4 reveal reveal-delay-1" style="font-family: var(--font-display); color: var(--color-dark); font-weight: 500;">
-          Umów <em style="color: var(--color-emerald); font-style: italic;">konsultację</em>
-        </h2>
-        <p class="max-w-md mx-auto text-base reveal reveal-delay-2" style="color: #6a7569; font-weight: 300;">
-          Pierwsza konsultacja lekarska jest zawsze bezpłatna. Wypełnij formularz, oddzwonimy w ciągu 24 godzin.
-        </p>
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="section-num">05 / Opinie</span>
+        <div style="flex:1; height:1px; background:var(--color-rule);"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        <!-- Form -->
-        <div class="reveal">
-          <form class="space-y-5" onsubmit="return false;">
-            <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-8 md:gap-0">
+        <!-- Left col: big pull quote heading -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family:var(--font-display); font-weight:300; font-size:clamp(2.2rem,5vw,4rem); line-height:1.05; letter-spacing:-0.02em; color:var(--color-dark); margin-bottom:1.5rem;">
+            Co mówią<br>nasze<br><em style="font-style:italic; color:var(--color-emerald);">pacjentki</em>
+          </h2>
+          <!-- Google rating -->
+          <div style="border-top:1px solid var(--color-rule); padding-top:1.5rem; margin-top:2rem;">
+            <div style="font-family:var(--font-display); font-weight:600; font-size:2.5rem; color:var(--color-dark); line-height:1;">4.9</div>
+            <div style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; margin-top:0.3rem;">na 5.0 · Google · 340+ recenzji</div>
+            <div style="margin-top:0.6rem; display:flex; gap:0.2rem;">
+              {[1,2,3,4,5].map(() => (
+                <span style="color:var(--color-gold); font-size:0.9rem;">★</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right col: testimonials in editorial quote style -->
+        <div class="md:col-span-7 md:col-start-6 flex flex-col gap-0">
+          {testimonials.map((t, i) => (
+            <blockquote class={`reveal reveal-delay-${(i%3)+1}`} style={`padding:2rem 0; ${i < testimonials.length-1 ? 'border-bottom:1px solid var(--color-rule);' : ''}`}>
+              <!-- Stars + zabieg label -->
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+                <div style="display:flex; gap:0.2rem;">
+                  {Array.from({length:t.stars}).map(() => (
+                    <span style="color:var(--color-gold); font-size:0.75rem;">★</span>
+                  ))}
+                </div>
+                <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-gold); border:1px solid var(--color-rule); padding:0.2rem 0.6rem;">{t.zabieg}</span>
+              </div>
+
+              <!-- Quote — large italic serif -->
+              <p style="font-family:var(--font-display); font-style:italic; font-weight:300; font-size:clamp(1rem,2vw,1.2rem); line-height:1.65; color:var(--color-dark); margin-bottom:1rem;">
+                &ldquo;{t.text}&rdquo;
+              </p>
+
+              <!-- Attribution -->
+              <div style="display:flex; align-items:baseline; gap:0.5rem;">
+                <span style="font-family:var(--font-body); font-weight:500; font-size:0.85rem; color:var(--color-dark);">{t.name}</span>
+                <span style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.1em; color:#9a9286;">{t.city}</span>
+              </div>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- KONSULTACJA + KONTAKT                  -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="kontakt" style="background:var(--color-cream); padding:6rem 0;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="section-num">06 / Konsultacja</span>
+        <div style="flex:1; height:1px; background:var(--color-rule);"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-start">
+
+        <!-- Left: heading + contact info -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family:var(--font-display); font-weight:300; font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.0; letter-spacing:-0.025em; color:var(--color-dark); margin-bottom:2rem;">
+            Umów<br><em style="font-style:italic; color:var(--color-emerald);">wizytę</em>
+          </h2>
+
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.9rem; line-height:1.7; color:#5a5549; margin-bottom:2rem; max-width:30ch;">
+            Pierwsza konsultacja lekarska jest zawsze bezpłatna. Oddzwonimy w ciągu 24 godzin.
+          </p>
+
+          <div style="border-top:1px solid var(--color-rule); padding-top:1.5rem; display:flex; flex-direction:column; gap:1.2rem;">
+            {[
+              { label: "Adres", val: "ul. Puławska 148 lok. 4\n02-594 Warszawa, Mokotów" },
+              { label: "Telefon", val: "+48 22 500 80 20\n+48 602 300 410" },
+              { label: "E-mail", val: "rejestracja@klinika-lumiere.pl" },
+            ].map(info => (
               <div>
-                <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">Imię</label>
-                <input type="text" placeholder="Anna" class="form-input w-full px-4 py-3 text-sm" />
+                <div style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-gold); margin-bottom:0.3rem;">{info.label}</div>
+                <div style="font-family:var(--font-body); font-weight:300; font-size:0.88rem; color:var(--color-dark); white-space:pre-line; line-height:1.6;">{info.val}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Hours -->
+          <div style="border-top:1px solid var(--color-rule); margin-top:1.5rem; padding-top:1.5rem;">
+            <div style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-gold); margin-bottom:0.8rem;">Godziny otwarcia</div>
+            {[
+              { day: "Pn – Pt", hours: "9:00 – 20:00" },
+              { day: "Sobota", hours: "9:00 – 15:00" },
+              { day: "Niedziela", hours: "Zamknięte" },
+            ].map(h => (
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                <span style="font-family:var(--font-body); font-weight:300; font-size:0.85rem; color:#6a6358;">{h.day}</span>
+                <span style="font-family:var(--font-body); font-weight:500; font-size:0.85rem; color:var(--color-dark);">{h.hours}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Center: form -->
+        <div class="md:col-span-5 md:col-start-5 reveal reveal-delay-2">
+          <form id="consultation-form" class="flex flex-col gap-6" onsubmit="return false;">
+            <div class="grid grid-cols-2 gap-6">
+              <div>
+                <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">Imię</label>
+                <input type="text" placeholder="Anna" class="form-input" />
               </div>
               <div>
-                <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">Nazwisko</label>
-                <input type="text" placeholder="Kowalska" class="form-input w-full px-4 py-3 text-sm" />
+                <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">Nazwisko</label>
+                <input type="text" placeholder="Kowalska" class="form-input" />
               </div>
             </div>
             <div>
-              <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">Telefon</label>
-              <input type="tel" placeholder="+48 500 000 000" class="form-input w-full px-4 py-3 text-sm" />
+              <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">Telefon</label>
+              <input type="tel" placeholder="+48 500 000 000" class="form-input" />
             </div>
             <div>
-              <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">E-mail</label>
-              <input type="email" placeholder="anna@przykład.pl" class="form-input w-full px-4 py-3 text-sm" />
+              <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">E-mail</label>
+              <input type="email" placeholder="anna@przykład.pl" class="form-input" />
             </div>
             <div>
-              <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">Interesujący zabieg</label>
-              <select class="form-input w-full px-4 py-3 text-sm">
-                <option value="">-- Wybierz --</option>
+              <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">Interesujący zabieg</label>
+              <select class="form-input">
+                <option value="">— Wybierz —</option>
                 <option>Botoks</option>
                 <option>Kwas hialuronowy</option>
                 <option>Mezoterapia</option>
@@ -586,116 +674,84 @@ const trustBadges = [
               </select>
             </div>
             <div>
-              <label class="block text-xs tracking-wider uppercase mb-2" style="color: var(--color-dark); font-weight: 500;">Wiadomość (opcjonalnie)</label>
-              <textarea placeholder="Opisz swoje oczekiwania lub zadaj pytanie..." rows="4" class="form-input w-full px-4 py-3 text-sm resize-none"></textarea>
+              <label style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9a9286; display:block; margin-bottom:0.5rem;">Wiadomość (opcjonalnie)</label>
+              <textarea placeholder="Opisz swoje oczekiwania..." rows="3" class="form-input" style="resize:none; height:auto;"></textarea>
             </div>
-            <div class="flex items-start gap-3 text-xs" style="color: #8a9189; line-height: 1.5;">
-              <input type="checkbox" class="mt-0.5 accent-[#1f4d44]" />
-              <span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez Klinika Lumière Sp. z o.o. w celu odpowiedzi na zapytanie, zgodnie z <a href="#" class="underline" style="color: var(--color-gold);">Polityką prywatności</a>.</span>
+            <div style="display:flex; align-items:start; gap:0.75rem;">
+              <input type="checkbox" style="margin-top:0.15rem; accent-color:var(--color-gold);" />
+              <span style="font-family:var(--font-body); font-weight:300; font-size:0.8rem; color:#9a9286; line-height:1.5;">Wyrażam zgodę na przetwarzanie moich danych osobowych przez Klinika Lumière Sp. z o.o. zgodnie z <a href="#" style="color:var(--color-gold); text-decoration:underline; text-underline-offset:2px;">Polityką prywatności</a>.</span>
             </div>
-            <button type="submit" class="btn-primary w-full text-center">Wyślij zapytanie</button>
+
+            <button id="form-submit" type="submit" class="btn-editorial self-start" style="margin-top:0.5rem;">
+              Wyślij zapytanie →
+            </button>
           </form>
         </div>
 
-        <!-- Contact info + hours + map -->
-        <div class="space-y-8 reveal reveal-delay-2">
-          <!-- Info blocks -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[
-              { label: "Adres", val: "ul. Puławska 148 lok. 4\n02-594 Warszawa, Mokotów", icon: "◈" },
-              { label: "Telefon", val: "+48 22 500 80 20\n+48 602 300 410", icon: "◇" },
-              { label: "E-mail", val: "rejestracja@klinika-lumiere.pl", icon: "◆" },
-            ].map(info => (
-              <div class="flex gap-3 items-start">
-                <span class="text-sm mt-0.5" style="color: var(--color-gold);">{info.icon}</span>
-                <div>
-                  <div class="text-xs tracking-widest uppercase mb-1" style="color: var(--color-gold); font-weight: 500;">{info.label}</div>
-                  <div class="text-sm whitespace-pre-line" style="color: var(--color-dark); font-weight: 300; line-height: 1.6;">{info.val}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <!-- Hours -->
-          <div class="border-t border-b py-6" style="border-color: var(--color-line);">
-            <h4 class="text-xs tracking-[0.2em] uppercase mb-4" style="color: var(--color-gold); font-weight: 500;">Godziny otwarcia</h4>
-            <div class="space-y-2">
-              {[
-                { day: "Poniedziałek – Piątek", hours: "9:00 – 20:00" },
-                { day: "Sobota", hours: "9:00 – 15:00" },
-                { day: "Niedziela", hours: "Zamknięte" },
-              ].map(h => (
-                <div class="flex justify-between text-sm">
-                  <span style="color: #6a7569; font-weight: 300;">{h.day}</span>
-                  <span style="color: var(--color-dark); font-weight: 500;">{h.hours}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <!-- Map iframe -->
-          <div class="overflow-hidden" style="height: 220px;">
+        <!-- Right: map -->
+        <div class="md:col-span-3 md:col-start-10 reveal reveal-delay-3">
+          <div style="border:1px solid var(--color-rule); overflow:hidden; margin-bottom:1rem;">
             <iframe
               src="https://www.openstreetmap.org/export/embed.html?bbox=21.00,52.17,21.08,52.22&layer=mapnik&marker=52.192,21.04"
               width="100%"
-              height="220"
-              style="border: 1px solid var(--color-line); filter: grayscale(20%);"
+              height="280"
+              style="border:none; display:block; filter:grayscale(30%) sepia(10%);"
               loading="lazy"
               title="Mapa Kliniki Lumière"
             ></iframe>
           </div>
+          <p style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; color:#9a9286;">Ul. Puławska 148, Mokotów</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer style="background: var(--color-dark); color: rgba(251,251,249,0.55);">
-    <!-- Top gold line -->
-    <div class="h-px w-full" style="background: linear-gradient(90deg, transparent, rgba(194,163,90,0.5), transparent);"></div>
+  <!-- ═══════════════════════════════════════ -->
+  <!-- FOOTER                                 -->
+  <!-- ═══════════════════════════════════════ -->
+  <footer style="background:var(--color-dark);">
+    <!-- Gold rule -->
+    <div style="height:1px; background:linear-gradient(90deg,transparent,var(--color-gold),transparent); opacity:0.35;"></div>
 
-    <div class="max-w-7xl mx-auto px-6 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+    <div class="px-6 md:px-10 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-0 mb-12">
+
         <!-- Brand -->
-        <div class="md:col-span-2">
-          <div class="mb-4">
-            <span class="text-2xl tracking-widest uppercase text-white" style="font-family: var(--font-display); font-weight: 500; letter-spacing: 0.18em;">Lumière</span>
-            <div class="text-[0.6rem] tracking-[0.22em] uppercase mt-1" style="color: rgba(194,163,90,0.6);">Klinika Medycyny Estetycznej</div>
-          </div>
-          <p class="text-sm leading-relaxed max-w-xs" style="font-weight: 300; line-height: 1.7;">
-            Prestiżowa klinika medycyny estetycznej w Warszawie. Precyzja, bezpieczeństwo i naturalny efekt od 2012 roku.
-          </p>
-          <div class="flex gap-4 mt-6">
+        <div class="md:col-span-4">
+          <div style="font-family:var(--font-display); font-weight:600; font-size:1.6rem; letter-spacing:0.04em; color:var(--color-cream); margin-bottom:0.3rem;">Lumière</div>
+          <div style="font-family:var(--font-mono); font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(194,163,90,0.5); margin-bottom:1.2rem;">Klinika Medycyny Estetycznej</div>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.85rem; line-height:1.7; color:rgba(250,248,244,0.4); max-width:28ch;">Precyzja, bezpieczeństwo i naturalny efekt od 2012 roku. Warszawa, Mokotów.</p>
+          <div style="display:flex; gap:1.5rem; margin-top:1.5rem;">
             {["Facebook", "Instagram", "LinkedIn"].map(s => (
-              <a href="#" class="text-xs tracking-wider uppercase hover:text-white transition-colors" style="color: rgba(251,251,249,0.35);">{s}</a>
+              <a href="#" style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(250,248,244,0.25); transition:color 0.2s;" onmouseover="this.style.color='rgba(194,163,90,0.8)'" onmouseout="this.style.color='rgba(250,248,244,0.25)'">{s}</a>
             ))}
           </div>
         </div>
 
-        <!-- Zabiegi -->
-        <div>
-          <h4 class="text-xs tracking-[0.2em] uppercase mb-4" style="color: var(--color-gold); font-weight: 500;">Zabiegi</h4>
-          <ul class="space-y-2 text-sm" style="font-weight: 300;">
+        <!-- Zabiegi links -->
+        <div class="md:col-span-3 md:col-start-6">
+          <h4 style="font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--color-gold); margin-bottom:1.2rem;">Zabiegi</h4>
+          <ul style="display:flex; flex-direction:column; gap:0.6rem;">
             {["Botoks", "Kwas hialuronowy", "Mezoterapia", "Laseroterapia", "Modelowanie sylwetki", "Peelingi medyczne"].map(z => (
-              <li><a href="#zabiegi" class="hover:text-white transition-colors">{z}</a></li>
+              <li><a href="#zabiegi" style="font-family:var(--font-body); font-weight:300; font-size:0.85rem; color:rgba(250,248,244,0.35); transition:color 0.2s;" onmouseover="this.style.color='rgba(250,248,244,0.8)'" onmouseout="this.style.color='rgba(250,248,244,0.35)'">{z}</a></li>
             ))}
           </ul>
         </div>
 
-        <!-- Info -->
-        <div>
-          <h4 class="text-xs tracking-[0.2em] uppercase mb-4" style="color: var(--color-gold); font-weight: 500;">Informacje</h4>
-          <ul class="space-y-2 text-sm" style="font-weight: 300;">
+        <!-- Info links -->
+        <div class="md:col-span-3 md:col-start-10">
+          <h4 style="font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--color-gold); margin-bottom:1.2rem;">Informacje</h4>
+          <ul style="display:flex; flex-direction:column; gap:0.6rem;">
             {["O klinice", "Nasz zespół", "Cennik", "Opinie", "Polityka prywatności", "Regulamin"].map(item => (
-              <li><a href="#" class="hover:text-white transition-colors">{item}</a></li>
+              <li><a href="#" style="font-family:var(--font-body); font-weight:300; font-size:0.85rem; color:rgba(250,248,244,0.35); transition:color 0.2s;" onmouseover="this.style.color='rgba(250,248,244,0.8)'" onmouseout="this.style.color='rgba(250,248,244,0.35)'">{item}</a></li>
             ))}
           </ul>
         </div>
       </div>
 
       <!-- Bottom bar -->
-      <div class="border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style="border-color: rgba(255,255,255,0.08);">
-        <p class="text-xs" style="color: rgba(251,251,249,0.25);">
+      <div style="border-top:1px solid rgba(255,255,255,0.07); padding-top:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <p style="font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.1em; color:rgba(250,248,244,0.2);">
           © 2025 Klinika Lumière Sp. z o.o. · ul. Puławska 148, 02-594 Warszawa · NIP: 521 399 44 62
         </p>
 
@@ -704,10 +760,11 @@ const trustBadges = [
           href="https://stronainternetowa.biz"
           target="_blank"
           rel="noopener"
-          class="text-xs tracking-wide transition-colors hover:text-white"
-          style="color: rgba(194,163,90,0.5); font-family: var(--font-body); font-weight: 300; letter-spacing: 0.06em;"
+          style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(194,163,90,0.4); transition:color 0.2s; text-decoration:none;"
+          onmouseover="this.style.color='rgba(194,163,90,0.8)'"
+          onmouseout="this.style.color='rgba(194,163,90,0.4)'"
         >
-          Przykładowa strona zrobiona przez <span style="color: rgba(194,163,90,0.7); font-weight: 500;">stronainternetowa.biz</span>
+          Przykładowa strona zrobiona przez <strong style="font-weight:700;">stronainternetowa.biz</strong>
         </a>
       </div>
     </div>
@@ -716,19 +773,47 @@ const trustBadges = [
 </Layout>
 
 <style>
-  /* Nav scrolled state */
+  /* Nav background on scroll */
+  #nav {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
   #nav.scrolled {
-    background: color-mix(in srgb, #1c2521 92%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(194, 163, 90, 0.15);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    background: color-mix(in srgb, var(--color-cream) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-rule);
   }
 
-  /* Price row dark variant */
-  .price-row {
-    border-bottom-color: rgba(255,255,255,0.06);
-  }
-  .price-row:hover {
-    background: rgba(255,255,255,0.04);
+  /* Treat treatment grid at mobile: stack vertically */
+  @media (max-width: 767px) {
+    [style*="grid-template-columns"] {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 1rem !important;
+    }
   }
 </style>
+
+<script>
+  // Form submit mock
+  const form = document.getElementById("consultation-form") as HTMLFormElement | null;
+  const submitBtn = document.getElementById("form-submit");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (submitBtn) {
+      const orig = submitBtn.textContent;
+      submitBtn.textContent = "Wysłano — oddzwonimy wkrótce ✓";
+      (submitBtn as HTMLButtonElement).style.color = "var(--color-emerald)";
+      (submitBtn as HTMLButtonElement).style.borderColor = "var(--color-emerald)";
+      setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.textContent = orig;
+          (submitBtn as HTMLButtonElement).style.color = "";
+          (submitBtn as HTMLButtonElement).style.borderColor = "";
+          form?.reset();
+        }
+      }, 4000);
+    }
+  });
+</script>
