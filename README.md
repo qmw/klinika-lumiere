@@ -1,6 +1,6 @@
 # Klinika Lumière — Medycyna Estetyczna
 
-Strona przykładowa wykonana do portfolio [stronainternetowa.biz](https://stronainternetowa.biz).
+Strona przykładowa wykonana do portfolio [100strona.pl](https://100strona.pl).
 
 ## O stronie
 
@@ -23,7 +23,7 @@ Fikcyjna strona-wizytówka prestiżowej kliniki medycyny estetycznej i kosmetolo
 7. Cennik (4 kategorie, ciemne tło)
 8. Opinie pacjentek (4 cytaty + ocena Google)
 9. Konsultacja / Kontakt (formularz + godziny + mapa OSM)
-10. Stopka (linki, credit stronainternetowa.biz)
+10. Stopka (linki, credit 100strona.pl)
 
 ## Stack
 
